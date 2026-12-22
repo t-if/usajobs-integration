@@ -1,0 +1,34 @@
+name: Release for BRAT
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: usajobs-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate and publish plugin files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --check main.js
+          test -s styles.css
+          version=$(jq -er 'select(.id=="usajobs-integration" and .isDesktopOnly==false) | .version' manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e --arg version "$version" --arg minimum "$(jq -r .minAppVersion manifest.json)" '.[$version] == $minimum' versions.json >/dev/null
+          gh release create "$version" main.js manifest.json styles.css \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$version" --notes "USAJOBS Integration $version for Obsidian desktop and mobile."
