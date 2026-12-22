@@ -1,0 +1,9 @@
+{
+  "id": "usajobs-integration",
+  "name": "USAJOBS Integration",
+  "version": "2.7.0",
+  "minAppVersion": "1.12.0",
+  "description": "Search USAJOBS, clip announcements and track deadlines across your vault.",
+  "author": "Personal vault tools",
+  "isDesktopOnly": false
+}
