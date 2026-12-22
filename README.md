@@ -41,7 +41,7 @@ fields: links, title, countdown
 
 **Default** No heading,  **Example** `title: Federal applications`
 
-Adds a plain-text heading above the block. The `title` inside [[#fields]] is the job title.
+Adds a plain-text heading above the block. The `title` inside fields is the job title.
 
 ### view
 
@@ -64,11 +64,11 @@ An empty block can start on Tracking or Completed when Browse is empty. The plug
 **Dashboard only**,  **Default** `browse, new, tracking, completed`  
 **Example** `views: tracking, completed, set-aside`
 
-Use any [[#view]] values in the desired order. Use `view` for a single tile or `views` for several. Never use both together. Counts include every match before [[#limit]] applies. New is part of Browse, so adding those counts would double-count jobs.
+Use any view values in the desired order. Use `view` for a single tile or `views` for several. Never use both together. Counts include every match before limit applies. New is part of Browse, so adding those counts would double-count jobs.
 
 ## Listing filters
 
-All filters default to unrestricted. Matching ignores capitalization. Searchable text can include details you have hidden with [[#fields]].
+All filters default to unrestricted. Matching ignores capitalization. Searchable text can include details you have hidden with fields.
 
 ### search
 
@@ -239,7 +239,7 @@ Shows the Browse dropdown when Student Options is enabled or matching set-aside 
 
 **Example** `show-more: true`,  **Default** On unless you specify a limit.
 
-Adds a button to reveal another page when more matches exist. Each click adds the number of rows set by [[#limit]].
+Adds a button to reveal another page when more matches exist. Each click adds the number of rows set by limit.
 
 ### hide-empty
 
