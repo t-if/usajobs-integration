@@ -4,6 +4,7 @@
   "version": "2.7.0",
   "minAppVersion": "1.12.0",
   "description": "Search USAJOBS, clip announcements and track deadlines across your vault.",
-  "author": "Personal vault tools",
+  "author": "t-if",
+  "authorUrl":"https://github.com/t-if/usajobs-integration",
   "isDesktopOnly": false
 }
